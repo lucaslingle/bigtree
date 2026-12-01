@@ -44,6 +44,7 @@ ChessState::ChessState(const ChessState &state, std::size_t action)
 : AbstractState(state, action) {
     is_valid_thrower(action);
     apply_move(action);
+    ++movecount;
     status = compute_status();
 }
 
@@ -378,6 +379,9 @@ void ChessState::is_valid_thrower(std::size_t action) const {
 // if the side to move has any valid move, the game goes on. if it has none, it's checkmate when
 // that side's king is in check (the other side wins), and stalemate (a tie) when it isn't.
 Status ChessState::compute_status() const {
+    if (movecount >= 3)
+        return Tie;
+    
     for (std::size_t action = 0; action != get_num_actions(); ++action)
         if (is_valid(action))
             return InProgress;

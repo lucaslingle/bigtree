@@ -19,6 +19,7 @@ private:
     void apply_move(std::size_t action);
     bool is_pseudo_valid(std::size_t action) const;
     bool in_check(bool white) const;
+    std::size_t movecount{0};
 };
 
 inline std::size_t square_string_to_board_offset(const std::string &s) {
