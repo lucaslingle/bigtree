@@ -74,35 +74,43 @@ void ChessState::apply_move(std::size_t action) {
 }
 
 std::ostream& ChessState::print(std::ostream &os) const {
-    for (int i = 0; i != 8 * 8; ++i) {
-        if (i % 8 == 0)
+    int height = 10;
+    int width = 8;
+    for (int i = 0; i != height * width; ++i) {
+        if (i % width == 0)
             os << "\n";
-        if (board[i] == 0)
-            os << " . ";
-        else if (board[i] == 1)
-            os << "WP ";
-        else if (board[i] == 2)
-            os << "WK ";
-        else if (board[i] == 3)
-            os << "WQ ";
-        else if (board[i] == 4)
-            os << "WB ";
-        else if (board[i] == 5)
-            os << "WN ";
-        else if (board[i] == 6)
-            os << "WR ";
-        else if (board[i] == -1)
-            os << "BP ";
-        else if (board[i] == -2)
-            os << "BK ";
-        else if (board[i] == -3)
-            os << "BQ ";
-        else if (board[i] == -4)
-            os << "BB ";
-        else if (board[i] == -5)
-            os << "BN ";
-        else if (board[i] == -6)
-            os << "BR ";
+        if (i / width < height - 2) {
+            if (board[i] == 0)
+                os << " . ";
+            else if (board[i] == 1)
+                os << "WP ";
+            else if (board[i] == 2)
+                os << "WK ";
+            else if (board[i] == 3)
+                os << "WQ ";
+            else if (board[i] == 4)
+                os << "WB ";
+            else if (board[i] == 5)
+                os << "WN ";
+            else if (board[i] == 6)
+                os << "WR ";
+            else if (board[i] == -1)
+                os << "BP ";
+            else if (board[i] == -2)
+                os << "BK ";
+            else if (board[i] == -3)
+                os << "BQ ";
+            else if (board[i] == -4)
+                os << "BB ";
+            else if (board[i] == -5)
+                os << "BN ";
+            else if (board[i] == -6)
+                os << "BR ";
+        } else if (i / width == height - 2) {
+            os << "---";
+        } else if (i / width == height - 1) {
+            os << " " << static_cast<char>('a' + (i % width)) << " ";
+        }
     }
     os << "\n";
     return os;
@@ -151,8 +159,6 @@ bool ChessState::is_valid(std::size_t action) const {
 
     // TODO: handle these cases which require expanding ChessState
     // check for en passant
-    // check for checkmate
-    // check for stalemate
     // check for threefold repetition
 
     return true;
@@ -365,7 +371,7 @@ bool ChessState::is_pseudo_valid(std::size_t action) const {
 
 void ChessState::is_valid_thrower(std::size_t action) const {
     if (!is_valid(action))
-        throw std::invalid_argument("Invalid action");
+        throw std::invalid_argument("Invalid action: " + std::to_string(action));
 }
 
 // called after a move, when `turn` is the side about to move. player one is white (turn == true).
